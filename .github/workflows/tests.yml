@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "10 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.2", versions: "--prefer-lowest --no-security-blocking" }
+          - { php: "8.3", versions: "" }
+          - { php: "8.4", versions: "" }
+          - { php: "8.5", versions: "" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer validate --strict
+      - run: composer update --no-interaction --no-progress --prefer-stable ${{ matrix.versions }}
+      - run: vendor/bin/phpunit
+      - run: vendor/bin/phpstan analyse --no-progress
+        if: matrix.versions == ''
+      - name: The real DNS and the real registries
+        run: vendor/bin/phpunit --group network
+        if: matrix.php == '8.4'
