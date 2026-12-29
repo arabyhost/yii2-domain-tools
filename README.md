@@ -144,3 +144,7 @@ own tests, put any class that implements `Dns` into the validator's `dns` proper
 ## Licence
 
 MIT. Made by [ArabyHost](https://arabyhost.com/en/), a web host and domain seller in Cairo.
+
+## بالعربية
+
+ثلاث أدوات لتطبيقات Yii 2: قاعدة تحقق تقبل الدومين كما يكتبه الناس وتترك الاسم وحده، وقاعدة تسأل الـ DNS هل يشير الدومين إلى تطبيقك وتسمّي السجل الناقص، وأمر يعرض متى تنتهي دومينات تطبيقك. بلا حساب ولا مفتاح. من [عربي هوست](https://arabyhost.com/domain-registration/)، لحجز الدومينات والاستضافة من القاهرة.
